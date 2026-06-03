@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <!-- S3, AZURE_BLOB, or AZURE_ADLS2 -->
+    <entry key="cloud.storage.provider">S3</entry>
+
+    <entry key="cloud.storage.s3.bucket">example-bucket</entry>
+    <entry key="cloud.storage.s3.region">us-east-1</entry>
+
+    <entry key="cloud.storage.azure.account-name">exampleaccount</entry>
+    <entry key="cloud.storage.azure.container-name">example-container</entry>
+    <entry key="cloud.storage.azure.file-system-name">example-filesystem</entry>
+</properties>
