@@ -18,7 +18,7 @@ class CloudStorageAdapterConfigurationTest {
     @Test
     void selectsS3Adapter() {
         contextRunner
-                .withPropertyValues("cloud.storage.provider=S3")
+                .withPropertyValues(propertiesFor("S3"))
                 .run(context -> assertThat(context.getBean(CloudStoragePort.class))
                         .isInstanceOf(S3CloudStorageAdapter.class));
     }
@@ -26,7 +26,7 @@ class CloudStorageAdapterConfigurationTest {
     @Test
     void selectsAzureBlobAdapter() {
         contextRunner
-                .withPropertyValues("cloud.storage.provider=AZURE_BLOB")
+                .withPropertyValues(propertiesFor("AZURE_BLOB"))
                 .run(context -> assertThat(context.getBean(CloudStoragePort.class))
                         .isInstanceOf(AzureBlobStorageAdapter.class));
     }
@@ -34,18 +34,45 @@ class CloudStorageAdapterConfigurationTest {
     @Test
     void selectsAzureDataLakeAdapter() {
         contextRunner
-                .withPropertyValues("cloud.storage.provider=AZURE_ADLS2")
+                .withPropertyValues(propertiesFor("AZURE_ADLS2"))
                 .run(context -> assertThat(context.getBean(CloudStoragePort.class))
                         .isInstanceOf(AzureDataLakeStorageAdapter.class));
+    }
+
+    @Test
+    void exposesNamedStorageAdaptersSideBySide() {
+        contextRunner
+                .withPropertyValues(propertiesFor("AZURE_BLOB"))
+                .run(context -> {
+                    assertThat(context.getBean("s3StoragePort"))
+                            .isInstanceOf(S3CloudStorageAdapter.class);
+                    assertThat(context.getBean("azureBlobStoragePort"))
+                            .isInstanceOf(AzureBlobStorageAdapter.class);
+                    assertThat(context.getBean("azureAdlsStoragePort"))
+                            .isInstanceOf(AzureDataLakeStorageAdapter.class);
+                });
     }
 
     private CloudStorageProperties properties() {
         CloudStorageProperties properties = new CloudStorageProperties();
         properties.getS3().setBucket("bucket");
         properties.getS3().setRegion("us-east-1");
-        properties.getAzure().setAccountName("account");
-        properties.getAzure().setContainerName("container");
-        properties.getAzure().setFileSystemName("filesystem");
+        properties.getAzure().getBlob().setAccountName("blobaccount");
+        properties.getAzure().getBlob().setContainerName("container");
+        properties.getAzure().getAdls().setAccountName("adlsaccount");
+        properties.getAzure().getAdls().setFileSystemName("filesystem");
         return properties;
+    }
+
+    private String[] propertiesFor(String provider) {
+        return new String[] {
+                "cloud.storage.provider=" + provider,
+                "cloud.storage.s3.bucket=bucket",
+                "cloud.storage.s3.region=us-east-1",
+                "cloud.storage.azure.blob.account-name=blobaccount",
+                "cloud.storage.azure.blob.container-name=container",
+                "cloud.storage.azure.adls.account-name=adlsaccount",
+                "cloud.storage.azure.adls.file-system-name=filesystem"
+        };
     }
 }

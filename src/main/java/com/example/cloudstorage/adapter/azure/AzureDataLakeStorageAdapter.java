@@ -1,6 +1,7 @@
 package com.example.cloudstorage.adapter.azure;
 
 import com.azure.storage.file.datalake.DataLakeFileSystemClient;
+import com.azure.storage.file.datalake.models.PathHttpHeaders;
 import com.azure.storage.file.datalake.models.PathProperties;
 import com.example.cloudstorage.domain.CloudObject;
 import com.example.cloudstorage.domain.CloudObjectInfo;
@@ -25,7 +26,13 @@ public class AzureDataLakeStorageAdapter implements CloudStoragePort {
         fileClient.create(true);
         fileClient.append(object.content(), 0, object.contentLength());
         fileClient.flush(object.contentLength(), true);
+        fileClient.setHttpHeaders(httpHeadersFor(object));
         fileClient.setMetadata(object.metadata());
+    }
+
+    static PathHttpHeaders httpHeadersFor(CloudObject object) {
+        return new PathHttpHeaders()
+                .setContentType(object.contentType());
     }
 
     @Override

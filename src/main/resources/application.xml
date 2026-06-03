@@ -7,7 +7,9 @@
     <entry key="cloud.storage.s3.bucket">example-bucket</entry>
     <entry key="cloud.storage.s3.region">us-east-1</entry>
 
-    <entry key="cloud.storage.azure.account-name">exampleaccount</entry>
-    <entry key="cloud.storage.azure.container-name">example-container</entry>
-    <entry key="cloud.storage.azure.file-system-name">example-filesystem</entry>
+    <entry key="cloud.storage.azure.blob.account-name">exampleblobaccount</entry>
+    <entry key="cloud.storage.azure.blob.container-name">example-container</entry>
+
+    <entry key="cloud.storage.azure.adls.account-name">exampleadlsaccount</entry>
+    <entry key="cloud.storage.azure.adls.file-system-name">example-filesystem</entry>
 </properties>

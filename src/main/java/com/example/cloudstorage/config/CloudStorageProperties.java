@@ -60,11 +60,23 @@ public class CloudStorageProperties {
     }
 
     public static class Azure {
+        private final Blob blob = new Blob();
+
+        private final Adls adls = new Adls();
+
+        public Blob getBlob() {
+            return blob;
+        }
+
+        public Adls getAdls() {
+            return adls;
+        }
+    }
+
+    public static class Blob {
         private String accountName;
 
         private String containerName;
-
-        private String fileSystemName;
 
         public String getAccountName() {
             return accountName;
@@ -80,6 +92,20 @@ public class CloudStorageProperties {
 
         public void setContainerName(String containerName) {
             this.containerName = containerName;
+        }
+    }
+
+    public static class Adls {
+        private String accountName;
+
+        private String fileSystemName;
+
+        public String getAccountName() {
+            return accountName;
+        }
+
+        public void setAccountName(String accountName) {
+            this.accountName = accountName;
         }
 
         public String getFileSystemName() {
